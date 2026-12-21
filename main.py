@@ -1,12 +1,16 @@
 import os
 from pathlib import Path
 
-LINE = "Five more minutes, please \u2014 my pillow just proposed, my blanket said yes, and you're crashing the wedding."
+PLEA = "Five more minutes, please"
+CEREMONY = "my pillow just proposed, my blanket said yes"
+ACCUSATION = "you're crashing the wedding"
+LINE = f"{PLEA} \u2014 {CEREMONY}, and {ACCUSATION}."
 
-def main():
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(LINE, encoding="utf-8")
+
+def write_entry() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE, encoding="utf-8")
 
 if __name__ == "__main__":
-    main()
+    write_entry()
